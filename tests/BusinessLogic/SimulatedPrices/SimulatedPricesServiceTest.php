@@ -420,8 +420,9 @@ class SimulatedPricesServiceTest extends BaseTestWithServices
         $this->assertEquals(array('country' => 'ES', 'zip' => '28001'), $query['from']);
     }
 
-    public function testConnectedWarehouseOutsideTheAccountCountryIsReplacedByTheCapital()
+    public function testConnectedWarehouseOutsideTheAccountCountryIsStillTheOrigin()
     {
+        // Business analysis: "Shipping from" is the module's default warehouse, in any country.
         $this->connect(true, 'FR');
         $this->mockResponses(
             array($this->subscriptionResponse('Free'), $this->servicesResponse($this->threeServices()))
@@ -432,7 +433,8 @@ class SimulatedPricesServiceTest extends BaseTestWithServices
         $request = $this->httpClient->getLastRequest();
         $query = $this->getQuery($request['url']);
         $this->assertTrue(strpos($request['url'], '/v1/services?') !== false);
-        $this->assertEquals(array('country' => 'FR', 'zip' => '75001'), $query['from']);
+        $this->assertEquals(array('country' => 'ES', 'zip' => '28001'), $query['from']);
+        $this->assertEquals(array('country' => 'FR', 'zip' => '75001'), $query['to']);
         $this->assertTrue($result['connected']);
         $this->assertEquals('FREE', $result['currentTier']);
     }
@@ -449,7 +451,7 @@ class SimulatedPricesServiceTest extends BaseTestWithServices
         $request = $this->httpClient->getLastRequest();
         $query = $this->getQuery($request['url']);
         $this->assertTrue(strpos($request['url'], '/v1/services?') !== false);
-        $this->assertEquals(array('country' => 'FR', 'zip' => '75001'), $query['from']);
+        $this->assertEquals(array('country' => 'ES', 'zip' => '28001'), $query['from']);
         $this->assertEquals(array('country' => 'IT', 'zip' => '00118'), $query['to']);
         $this->assertTrue($result['connected']);
         $this->assertEquals('FR', $result['market']);

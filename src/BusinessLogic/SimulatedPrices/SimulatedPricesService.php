@@ -157,8 +157,8 @@ class SimulatedPricesService extends BaseService
             return $result;
         }
 
-        // A connected merchant sees its own account's prices, and an account quotes only shipments from its
-        // own country: its market is fixed, whatever chip the browser sends.
+        // A connected merchant sees its own account's prices: its market is the account country, whatever chip
+        // the browser sends.
         $accountMarket = $connected ? $this->getAccountMarket() : null;
         $market = $this->findMarket($accountMarket !== null ? $accountMarket : $search->market);
         if ($market !== null) {
@@ -210,8 +210,8 @@ class SimulatedPricesService extends BaseService
 
     /**
      * Quotes a connected merchant on the market of its account: own account prices, current and higher
-     * tiers. The origin is the default warehouse when it lies in that market, otherwise the market's
-     * capital city, because the account has no services from another country.
+     * tiers. The origin is the module's default warehouse in any country (business analysis: "Shipping from:
+     * fixed from the default warehouse"); without a warehouse it is the capital city of the account country.
      *
      * @param array $market Market chip.
      * @param array $destination Keys: country, postalCode.
@@ -227,10 +227,8 @@ class SimulatedPricesService extends BaseService
         $fromCountry = $market['code'];
         $fromPostalCode = $market['postalCode'];
         $warehouse = $this->getConfiguration()->getDefaultWarehouse();
-        if ($warehouse !== null && !empty($warehouse->postalCode)
-            && strtoupper((string)$warehouse->country) === $market['code']
-        ) {
-            $fromCountry = $market['code'];
+        if ($warehouse !== null && !empty($warehouse->country) && !empty($warehouse->postalCode)) {
+            $fromCountry = strtoupper((string)$warehouse->country);
             $fromPostalCode = $warehouse->postalCode;
         }
 
