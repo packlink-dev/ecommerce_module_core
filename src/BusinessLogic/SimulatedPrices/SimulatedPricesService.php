@@ -209,6 +209,27 @@ class SimulatedPricesService extends BaseService
     }
 
     /**
+     * Origin of a connected merchant's quote: the module's default warehouse, in any country. Null without an
+     * account or without a complete warehouse (the quote then starts from the capital of the account country).
+     * Makes no Packlink call, so pages can use it to tell quotes of different origins apart.
+     *
+     * @return array|null Keys: country, postalCode.
+     */
+    public function getWarehouseOrigin()
+    {
+        if (!$this->getConfiguration()->getAuthorizationToken()) {
+            return null;
+        }
+
+        $warehouse = $this->getConfiguration()->getDefaultWarehouse();
+        if ($warehouse === null || empty($warehouse->country) || empty($warehouse->postalCode)) {
+            return null;
+        }
+
+        return array('country' => strtoupper((string)$warehouse->country), 'postalCode' => (string)$warehouse->postalCode);
+    }
+
+    /**
      * Quotes a connected merchant on the market of its account: own account prices, current and higher
      * tiers. The origin is the module's default warehouse in any country (business analysis: "Shipping from:
      * fixed from the default warehouse"); without a warehouse it is the capital city of the account country.
@@ -226,10 +247,10 @@ class SimulatedPricesService extends BaseService
 
         $fromCountry = $market['code'];
         $fromPostalCode = $market['postalCode'];
-        $warehouse = $this->getConfiguration()->getDefaultWarehouse();
-        if ($warehouse !== null && !empty($warehouse->country) && !empty($warehouse->postalCode)) {
-            $fromCountry = strtoupper((string)$warehouse->country);
-            $fromPostalCode = $warehouse->postalCode;
+        $warehouse = $this->getWarehouseOrigin();
+        if ($warehouse !== null) {
+            $fromCountry = $warehouse['country'];
+            $fromPostalCode = $warehouse['postalCode'];
         }
 
         $search = $this->createServiceSearch(

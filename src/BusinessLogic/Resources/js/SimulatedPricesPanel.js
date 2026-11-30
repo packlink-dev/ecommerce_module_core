@@ -391,6 +391,8 @@ if (!window.Packlink) {
             configuration.searchUrl,
             data.connected ? 'connected' : 'guest',
             data.accountMarket || '',
+            // A new sender address quotes from another place: the old address's prices must not be reused.
+            data.warehouse ? data.warehouse.country + ' ' + data.warehouse.postalCode : '',
             data.currentTier || '',
             payload.market,
             payload.toCountry,

@@ -61,13 +61,16 @@ class SimulatedPricesController
      * itself and already knows the connection state and the plan.
      *
      * @return array Keys: enabled, defaultMarket, markets, parcel, accountMarket (the only chip of a connected
-     *   merchant; null without an account).
+     *   merchant; null without an account), warehouse (origin of a connected merchant's quote: country and
+     *   postalCode; null without an account or warehouse).
      */
     public function getConfiguration()
     {
         return array(
             'enabled' => $this->service->isAvailable(),
             'accountMarket' => $this->service->getAccountMarket(),
+            // Part of the page's quote cache key: a new sender address must not show the old address's prices.
+            'warehouse' => $this->service->getWarehouseOrigin(),
             'defaultMarket' => SimulatedPricesService::DEFAULT_MARKET,
             'markets' => SimulatedPricesService::getMarkets(),
             'parcel' => SimulatedPricesService::getParcel(),
@@ -78,7 +81,8 @@ class SimulatedPricesController
      * Returns what the panel needs before the first quote. A connected merchant costs one subscription call;
      * a merchant without an account costs none.
      *
-     * @return array Keys: connected, enabled, currentTier, defaultMarket, markets, parcel, accountMarket, upgradeUrl.
+     * @return array Keys: connected, enabled, currentTier, defaultMarket, markets, parcel, accountMarket, warehouse,
+     *   upgradeUrl.
      */
     public function getData()
     {
@@ -104,6 +108,7 @@ class SimulatedPricesController
             'markets' => $data['markets'],
             'parcel' => $data['parcel'],
             'accountMarket' => $data['accountMarket'],
+            'warehouse' => $data['warehouse'],
             'upgradeUrl' => $upgradeUrl,
         );
     }

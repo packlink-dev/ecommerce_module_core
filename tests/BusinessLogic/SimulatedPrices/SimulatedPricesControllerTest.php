@@ -4,6 +4,7 @@ namespace Logeecom\Tests\BusinessLogic\SimulatedPrices;
 
 use Logeecom\Infrastructure\Http\HttpResponse;
 use Logeecom\Tests\BusinessLogic\Common\BaseTestWithServices;
+use Logeecom\Tests\BusinessLogic\Common\TestComponents\Dto\TestWarehouse;
 use Logeecom\Tests\BusinessLogic\ShippingMethod\TestShopShippingMethodService;
 use Logeecom\Tests\Infrastructure\Common\TestServiceRegister;
 use Packlink\BusinessLogic\Brand\BrandConfigurationService;
@@ -151,6 +152,28 @@ class SimulatedPricesControllerTest extends BaseTestWithServices
         $this->shopConfig->setAuthorizationToken('');
         $this->setMerchantCountry('FR');
         $this->assertNull($this->getController()->getConfiguration()['accountMarket']);
+    }
+
+    public function testWarehouseOfAConnectedMerchantIsInTheConfigurationAndTheData()
+    {
+        $this->setMerchantCountry('FR');
+        $this->shopConfig->setDefaultWarehouse(new TestWarehouse());
+
+        $expected = array('country' => 'ES', 'postalCode' => '28001');
+        $this->assertEquals($expected, $this->getController()->getConfiguration()['warehouse']);
+        $this->assertEmpty($this->httpClient->getHistory());
+
+        $this->httpClient->setMockResponses(array($this->subscriptionResponse('Free')));
+        $this->assertEquals($expected, $this->getController()->getData()['warehouse']);
+    }
+
+    public function testWarehouseIsEmptyWithoutAccount()
+    {
+        $this->shopConfig->setDefaultWarehouse(new TestWarehouse());
+        $this->shopConfig->setAuthorizationToken('');
+
+        $this->assertNull($this->getController()->getConfiguration()['warehouse']);
+        $this->assertNull($this->getController()->getData()['warehouse']);
     }
 
     public function testOtherPlatformIsNotEnabled()
