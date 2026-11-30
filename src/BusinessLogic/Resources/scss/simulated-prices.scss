@@ -577,24 +577,29 @@ $sp-link: #2196f3;
     }
   }
 
-  // The sidebar, next to the services list.
+  // The sidebar, next to the services list. The page is a size container: the layout follows the width the
+  // page really has (inside the shop admin menu), not the width of the browser window.
   .pl-my-shipping-services-page.pl-simulated-prices-open {
+    container: pl-services / inline-size;
+
     > .pl-page-content {
       display: flex;
       flex-direction: row;
       align-items: stretch;
     }
 
+    // The list never gets narrower than its table (about 935 px), so the sidebar shrinks first (down to 540 px)
+    // and nothing runs under it.
     .pl-simulated-prices-main {
       flex: 1 1 0;
-      min-width: 0;
+      min-width: min-content;
     }
 
-    // The sidebar gives up width before the page scrolls sideways, down to 420 px.
+    // The sidebar gives up width before the list does, down to 540 px: below that the carrier names are cut.
     .pl-simulated-prices-sidebar {
       flex: 0 1 650px;
       max-width: 100%;
-      min-width: 420px;
+      min-width: 540px;
       padding: 24px 22px 28px;
       gap: 16px;
       background: $color-white;
@@ -614,6 +619,35 @@ $sp-link: #2196f3;
       .pl-simulated-prices-flag {
         width: 12px;
         height: 12px;
+      }
+    }
+  }
+
+  // The services table (935 px, measured in the WooCommerce admin) and the narrowest sidebar (540 px plus its
+  // 1 px border) need 1476 px side by side: on a narrower page the sidebar goes above the list, as on tablets.
+  @container pl-services (max-width: 1480px) {
+    .pl-my-shipping-services-page.pl-simulated-prices-open {
+      > .pl-page-content {
+        flex-direction: column;
+      }
+
+      .pl-simulated-prices-main {
+        flex: 0 0 auto;
+        min-width: 0;
+      }
+
+      .pl-simulated-prices-sidebar {
+        order: -1;
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        padding: 20px 16px;
+        border-left: 0;
+        border-bottom: 1px solid $sp-card-border;
+      }
+
+      .pl-simulated-prices-destination {
+        justify-content: flex-start;
       }
     }
   }

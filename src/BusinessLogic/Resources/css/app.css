@@ -1713,6 +1713,9 @@
 #pl-page .pl-discover-rates-button.pl-hidden {
   display: none;
 }
+#pl-page .pl-my-shipping-services-page.pl-simulated-prices-open {
+  container: pl-services/inline-size;
+}
 #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open > .pl-page-content {
   display: flex;
   flex-direction: row;
@@ -1720,12 +1723,12 @@
 }
 #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open .pl-simulated-prices-main {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: min-content;
 }
 #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open .pl-simulated-prices-sidebar {
   flex: 0 1 650px;
   max-width: 100%;
-  min-width: 420px;
+  min-width: 540px;
   padding: 24px 22px 28px;
   gap: 16px;
   background: #fff;
@@ -1782,6 +1785,27 @@
 }
 #pl-page .pl-simulated-prices-icon {
   position: static;
+}
+@container pl-services (max-width: 1480px) {
+  #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open > .pl-page-content {
+    flex-direction: column;
+  }
+  #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open .pl-simulated-prices-main {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open .pl-simulated-prices-sidebar {
+    order: -1;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 20px 16px;
+    border-left: 0;
+    border-bottom: 1px solid #dcdcdc;
+  }
+  #pl-page .pl-my-shipping-services-page.pl-simulated-prices-open .pl-simulated-prices-destination {
+    justify-content: flex-start;
+  }
 }
 @media (max-width: 880px) {
   #pl-page .pl-login-page.pl-with-simulated-prices, #pl-page .pl-register-page.pl-with-simulated-prices {
