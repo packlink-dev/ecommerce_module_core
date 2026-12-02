@@ -1810,6 +1810,7 @@
 @media (max-width: 880px) {
   #pl-page .pl-login-page.pl-with-simulated-prices, #pl-page .pl-register-page.pl-with-simulated-prices {
     flex-direction: column;
+    flex-wrap: nowrap;
   }
   #pl-page .pl-login-page.pl-with-simulated-prices > .pl-simulated-prices-page-main, #pl-page .pl-register-page.pl-with-simulated-prices > .pl-simulated-prices-page-main, #pl-page .pl-login-page.pl-with-simulated-prices > .pl-simulated-prices-panel, #pl-page .pl-register-page.pl-with-simulated-prices > .pl-simulated-prices-panel {
     flex: 0 0 auto;
@@ -1843,6 +1844,15 @@
   }
   #pl-page .pl-simulated-prices-description {
     font-size: 14px;
+  }
+  #pl-page .pl-simulated-prices-chips {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+  #pl-page .pl-simulated-prices-chip {
+    flex: 1 1 0;
+    min-width: max-content;
+    padding: 0 4px;
   }
   #pl-page .pl-discover-rates-button {
     padding: 0 12px;

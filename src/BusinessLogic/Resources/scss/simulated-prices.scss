@@ -724,7 +724,10 @@ $sp-link: #2196f3;
   @media (max-width: 880px) {
     .pl-login-page.pl-with-simulated-prices,
     .pl-register-page.pl-with-simulated-prices {
+      // No wrap: the page has a fixed height, and a wrapping column moves the panel into a second column
+      // beside the form, outside the phone screen.
       flex-direction: column;
+      flex-wrap: nowrap;
 
       > .pl-simulated-prices-page-main,
       > .pl-simulated-prices-panel {
@@ -770,6 +773,19 @@ $sp-link: #2196f3;
 
     .pl-simulated-prices-description {
       font-size: 14px;
+    }
+
+    // The chips share the row and never get narrower than their flag and name, so every country keeps
+    // the same font size; on the narrowest phones a chip moves to a second row instead of overflowing.
+    .pl-simulated-prices-chips {
+      flex: 1 1 100%;
+      flex-wrap: wrap;
+    }
+
+    .pl-simulated-prices-chip {
+      flex: 1 1 0;
+      min-width: max-content;
+      padding: 0 4px;
     }
 
     .pl-discover-rates-button {
