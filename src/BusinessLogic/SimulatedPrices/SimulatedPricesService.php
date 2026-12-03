@@ -8,6 +8,7 @@ use Logeecom\Infrastructure\ServiceRegister;
 use Packlink\BusinessLogic\BaseService;
 use Packlink\BusinessLogic\Brand\BrandConfigurationService;
 use Packlink\BusinessLogic\Configuration;
+use Packlink\BusinessLogic\DTO\Exceptions\FrontDtoValidationException;
 use Packlink\BusinessLogic\Http\DTO\Package;
 use Packlink\BusinessLogic\Http\DTO\PlanPrice;
 use Packlink\BusinessLogic\Http\DTO\ShippingServiceDetails;
@@ -19,8 +20,9 @@ use Packlink\BusinessLogic\SimulatedPrices\DTO\SimulatedPricesSearch;
 use Packlink\BusinessLogic\Subscription\SubscriptionService;
 
 /**
- * Class SimulatedPricesService. Quotes a fixed sample parcel on every Packlink PRO plan, to promote higher
- * plans to connected merchants and to preview prices to merchants without a Packlink account.
+ * Class SimulatedPricesService. Quotes one parcel (the default parcel of a connected account, else a fixed
+ * sample) on every Packlink PRO plan, to promote higher plans to connected merchants and to preview prices to
+ * merchants without a Packlink account.
  * Connected merchants are quoted through the authenticated services endpoint; merchants without an account
  * through the unregistered-user pricing endpoint, without credentials. The result never throws: failures
  * come back as an error code.
@@ -120,6 +122,38 @@ class SimulatedPricesService extends BaseService
     }
 
     /**
+     * Parcel of the quote: the default parcel of a connected merchant's account, or the sample parcel without
+     * an account or while the account has no usable default parcel. Makes no Packlink call.
+     *
+     * @return array Keys: length, width, height (cm) and weight (kg).
+     */
+    public function getQuoteParcel()
+    {
+        $parcel = null;
+        if ($this->getConfiguration()->getAuthorizationToken()) {
+            try {
+                $parcel = $this->getConfiguration()->getDefaultParcel();
+            } catch (FrontDtoValidationException $e) {
+                // A stored parcel that is no longer valid must not take the panel down.
+                $parcel = null;
+            }
+        }
+
+        if ($parcel === null || $parcel->length <= 0 || $parcel->width <= 0 || $parcel->height <= 0
+            || $parcel->weight <= 0
+        ) {
+            return static::getParcel();
+        }
+
+        return array(
+            'length' => (float)$parcel->length,
+            'width' => (float)$parcel->width,
+            'height' => (float)$parcel->height,
+            'weight' => (float)$parcel->weight,
+        );
+    }
+
+    /**
      * Whether the panel is offered at all: the active brand is the Packlink PRO platform. The plan check of a
      * connected merchant (PREMIUM sees no panel) is separate, because it costs a Packlink call.
      *
@@ -131,12 +165,12 @@ class SimulatedPricesService extends BaseService
     }
 
     /**
-     * Quotes the sample parcel for the given search.
+     * Quotes the parcel of getQuoteParcel for the given search.
      *
      * @param SimulatedPricesSearch $search
      *
      * @return array Keys: connected (bool), market (string), currentTier (string|null), tiers (string[]),
-     *   services (array[]), fromPrice (array|null), error (string|null).
+     *   services (array[]), fromPrice (array|null), parcel (array: length, width, height, weight), error (string|null).
      */
     public function search(SimulatedPricesSearch $search)
     {
@@ -148,6 +182,8 @@ class SimulatedPricesService extends BaseService
             'tiers' => array(),
             'services' => array(),
             'fromPrice' => null,
+            // The quoted parcel, so the note under the price names the size the prices are for.
+            'parcel' => $this->getQuoteParcel(),
             'error' => null,
         );
 
@@ -257,7 +293,8 @@ class SimulatedPricesService extends BaseService
             $fromCountry,
             $fromPostalCode,
             $destination['country'],
-            $destination['postalCode']
+            $destination['postalCode'],
+            $result['parcel']
         );
         $search->priceSimulation = ShippingServiceSearch::PRICE_SIMULATION_ALL;
 
@@ -306,7 +343,8 @@ class SimulatedPricesService extends BaseService
             $fromCountry,
             $fromPostalCode,
             $destination['country'],
-            $destination['postalCode']
+            $destination['postalCode'],
+            $result['parcel']
         );
 
         try {
@@ -651,18 +689,24 @@ class SimulatedPricesService extends BaseService
     }
 
     /**
-     * Builds the services search for the fixed sample parcel.
+     * Builds the services search for one parcel.
      *
      * @param string $fromCountry
      * @param string $fromPostalCode
      * @param string $toCountry
      * @param string $toPostalCode
+     * @param array $parcel Keys: length, width, height (cm) and weight (kg), as getQuoteParcel returns them.
      *
      * @return ShippingServiceSearch
      */
-    protected function createServiceSearch($fromCountry, $fromPostalCode, $toCountry, $toPostalCode)
+    protected function createServiceSearch($fromCountry, $fromPostalCode, $toCountry, $toPostalCode, array $parcel)
     {
-        $package = new Package(self::PARCEL_WEIGHT, self::PARCEL_WIDTH, self::PARCEL_HEIGHT, self::PARCEL_LENGTH);
+        $package = new Package(
+            static::formatDimension($parcel['weight']),
+            static::formatDimension($parcel['width']),
+            static::formatDimension($parcel['height']),
+            static::formatDimension($parcel['length'])
+        );
 
         return new ShippingServiceSearch(
             null,
@@ -672,6 +716,19 @@ class SimulatedPricesService extends BaseService
             $toPostalCode,
             array($package)
         );
+    }
+
+    /**
+     * Formats a parcel size or weight with a dot as the decimal separator under every locale ("%F" ignores the
+     * locale, a float cast to string does not before PHP 8) and without trailing zeros.
+     *
+     * @param float|string $value
+     *
+     * @return string
+     */
+    protected static function formatDimension($value)
+    {
+        return rtrim(rtrim(sprintf('%.3F', (float)$value), '0'), '.');
     }
 
     /**

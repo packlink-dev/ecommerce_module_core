@@ -689,7 +689,7 @@
     "upgrade": "Upgrade",
     "startShippingFrom": "Start shipping from %s",
     "startShippingFromWithPlan": "Start shipping from %s with the %s plan",
-    "parcelNote": "Prices for a 15 × 10 × 3 cm parcel up to 0.5 kg",
+    "parcelNote": "Prices for a %s × %s × %s cm parcel up to %s kg",
     "disclaimer": "The price information is provided for illustrative purposes only and is intended to demonstrate estimated shipping costs within the capital city.",
     "noServicesTitle": "No services are available for this route.",
     "noServicesHint": "Try another destination postal code or country.",

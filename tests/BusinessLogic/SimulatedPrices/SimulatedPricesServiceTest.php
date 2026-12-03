@@ -8,6 +8,7 @@ use Logeecom\Tests\BusinessLogic\Common\BaseTestWithServices;
 use Logeecom\Tests\BusinessLogic\Common\TestComponents\Dto\TestWarehouse;
 use Logeecom\Tests\BusinessLogic\ShippingMethod\TestShopShippingMethodService;
 use Logeecom\Tests\Infrastructure\Common\TestServiceRegister;
+use Packlink\BusinessLogic\Http\DTO\ParcelInfo;
 use Packlink\BusinessLogic\Http\DTO\User;
 use Packlink\BusinessLogic\ShippingMethod\Interfaces\ShopShippingMethodService;
 use Packlink\BusinessLogic\SimulatedPrices\DTO\SimulatedPricesSearch;
@@ -456,6 +457,75 @@ class SimulatedPricesServiceTest extends BaseTestWithServices
         $this->assertTrue($result['connected']);
         $this->assertEquals('FR', $result['market']);
         $this->assertEquals('FREE', $result['currentTier']);
+    }
+
+    public function testConnectedMerchantIsQuotedWithTheDefaultParcelOfItsAccount()
+    {
+        $this->connect();
+        $this->shopConfig->setDefaultParcel(
+            ParcelInfo::fromArray(array('weight' => 2.5, 'width' => 20, 'height' => 10, 'length' => 30))
+        );
+        $this->mockResponses(
+            array($this->subscriptionResponse('Free'), $this->servicesResponse($this->threeServices()))
+        );
+
+        $result = $this->search(array('market' => 'ES'));
+
+        $query = $this->getQuery($this->httpClient->getLastRequest()['url']);
+        $this->assertEquals(
+            array('height' => '10', 'width' => '20', 'length' => '30', 'weight' => '2.5'),
+            $query['packages'][0]
+        );
+        $this->assertEquals(array('length' => 30, 'width' => 20, 'height' => 10, 'weight' => 2.5), $result['parcel']);
+    }
+
+    public function testConnectedMerchantWithoutDefaultParcelIsQuotedWithTheSampleParcel()
+    {
+        $this->connect();
+        $this->mockResponses(
+            array($this->subscriptionResponse('Free'), $this->servicesResponse($this->threeServices()))
+        );
+
+        $result = $this->search(array('market' => 'ES'));
+
+        $query = $this->getQuery($this->httpClient->getLastRequest()['url']);
+        $this->assertEquals(
+            array('height' => '3', 'width' => '10', 'length' => '15', 'weight' => '0.5'),
+            $query['packages'][0]
+        );
+        $this->assertEquals(SimulatedPricesService::getParcel(), $result['parcel']);
+    }
+
+    public function testDefaultParcelWithoutPositiveSizeOrWeightIsReplacedByTheSampleParcel()
+    {
+        $this->connect();
+        // A stored parcel without weight fails the DTO validation when it is read back.
+        $parcel = new ParcelInfo();
+        $parcel->weight = 0;
+        $parcel->width = 20;
+        $parcel->height = 10;
+        $parcel->length = 30;
+        $this->shopConfig->setDefaultParcel($parcel);
+
+        $this->assertEquals(SimulatedPricesService::getParcel(), SimulatedPricesService::getInstance()->getQuoteParcel());
+    }
+
+    public function testMerchantWithoutAccountIsQuotedWithTheSampleParcelEvenWithAStoredParcel()
+    {
+        $this->disconnect();
+        $this->shopConfig->setDefaultParcel(
+            ParcelInfo::fromArray(array('weight' => 2.5, 'width' => 20, 'height' => 10, 'length' => 30))
+        );
+        $this->mockResponses(array($this->servicesResponse($this->threeServices())));
+
+        $result = $this->search(array('market' => 'ES'));
+
+        $query = $this->getQuery($this->httpClient->getLastRequest()['url']);
+        $this->assertEquals(
+            array('height' => '3', 'width' => '10', 'length' => '15', 'weight' => '0.5'),
+            $query['packages'][0]
+        );
+        $this->assertEquals(SimulatedPricesService::getParcel(), $result['parcel']);
     }
 
     public function testConnectedPremiumMerchantIsRejectedOnEveryMarket()

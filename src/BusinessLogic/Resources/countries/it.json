@@ -667,7 +667,7 @@
     "upgrade": "Passa a un piano superiore",
     "startShippingFrom": "Inizia a spedire da %s",
     "startShippingFromWithPlan": "Inizia a spedire da %s con il piano %s",
-    "parcelNote": "Prezzi per un pacco di 15 × 10 × 3 cm fino a 0,5 kg",
+    "parcelNote": "Prezzi per un pacco di %s × %s × %s cm fino a %s kg",
     "disclaimer": "Le informazioni sui prezzi sono fornite solo a scopo illustrativo e mostrano i costi di spedizione stimati all'interno della capitale.",
     "noServicesTitle": "Nessun servizio disponibile per questa tratta.",
     "noServicesHint": "Prova un altro codice postale o paese di destinazione.",

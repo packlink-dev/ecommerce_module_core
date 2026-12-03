@@ -28,9 +28,10 @@ if (!window.Packlink) {
     };
 
     /**
-     * "Discover our shipping rates" panel (CR-SET-72-02). Quotes a fixed sample parcel on every Packlink PRO
-     * plan when the panel opens, when a country chip is picked, and when a destination is picked. A quote with
-     * the same inputs is reused for 10 minutes (see cacheKey).
+     * "Discover our shipping rates" panel (CR-SET-72-02). Quotes one parcel (the default parcel of a connected
+     * account, else a fixed sample) on every Packlink PRO plan when the panel opens, when a country chip is
+     * picked, and when a destination is picked. A quote with the same inputs is reused for 10 minutes (see
+     * cacheKey).
      *
      * @param {{dataUrl: string, searchUrl: string, locationSearchUrl: string, initialData: ?Object}} configuration
      *   initialData: the panel data rendered into the page (core SimulatedPricesController::getConfiguration()),
@@ -394,6 +395,8 @@ if (!window.Packlink) {
             // A new sender address quotes from another place: the old address's prices must not be reused.
             data.warehouse ? data.warehouse.country + ' ' + data.warehouse.postalCode : '',
             data.currentTier || '',
+            // A connected merchant is quoted with its account's default parcel: a new parcel is a new quote.
+            data.parcel ? [data.parcel.length, data.parcel.width, data.parcel.height, data.parcel.weight].join(' ') : '',
             payload.market,
             payload.toCountry,
             payload.toPostalCode
@@ -486,7 +489,13 @@ if (!window.Packlink) {
                 text.appendChild(el('strong', '', result.connected
                     ? translator.translate('simulatedPrices.startShippingFromWithPlan', [price, planName(result.fromPrice.tier)])
                     : translator.translate('simulatedPrices.startShippingFrom', [price])));
-                text.appendChild(el('span', '', translator.translate('simulatedPrices.parcelNote')));
+                const parcel = result.parcel || data.parcel;
+                text.appendChild(el('span', '', translator.translate('simulatedPrices.parcelNote', [
+                    formatNumber(parcel.length),
+                    formatNumber(parcel.width),
+                    formatNumber(parcel.height),
+                    formatNumber(parcel.weight)
+                ])));
                 note.appendChild(text);
                 card.appendChild(note);
             }
@@ -617,6 +626,16 @@ if (!window.Packlink) {
                 }).format(amount);
             } catch (e) {
                 return amount + ' ' + currency;
+            }
+        };
+
+        const formatNumber = (value) => {
+            try {
+                return new Intl.NumberFormat(document.documentElement.lang || undefined, {
+                    maximumFractionDigits: 2
+                }).format(value);
+            } catch (e) {
+                return String(value);
             }
         };
 

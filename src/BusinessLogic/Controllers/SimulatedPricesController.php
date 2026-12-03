@@ -73,7 +73,8 @@ class SimulatedPricesController
             'warehouse' => $this->service->getWarehouseOrigin(),
             'defaultMarket' => SimulatedPricesService::DEFAULT_MARKET,
             'markets' => SimulatedPricesService::getMarkets(),
-            'parcel' => SimulatedPricesService::getParcel(),
+            // The account's default parcel when it has one; part of the quote cache key as well.
+            'parcel' => $this->service->getQuoteParcel(),
         );
     }
 
@@ -114,7 +115,7 @@ class SimulatedPricesController
     }
 
     /**
-     * Quotes the sample parcel. Only market, toCountry and toPostalCode are read from the payload; for a
+     * Quotes the parcel of SimulatedPricesService::getQuoteParcel. Only market, toCountry and toPostalCode are read from the payload; for a
      * merchant without an account the origin comes from ShopOriginProvider, else the capital of the market.
      *
      * @param array $payload Request body as sent by the browser.

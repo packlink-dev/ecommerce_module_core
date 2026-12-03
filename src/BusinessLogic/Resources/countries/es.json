@@ -667,7 +667,7 @@
     "upgrade": "Mejorar",
     "startShippingFrom": "Empieza a enviar desde %s",
     "startShippingFromWithPlan": "Empieza a enviar desde %s con el plan %s",
-    "parcelNote": "Precios para un paquete de 15 × 10 × 3 cm de hasta 0,5 kg",
+    "parcelNote": "Precios para un paquete de %s × %s × %s cm de hasta %s kg",
     "disclaimer": "La información de precios se ofrece solo con fines ilustrativos y pretende mostrar los costes de envío estimados dentro de la capital.",
     "noServicesTitle": "No hay servicios disponibles para esta ruta.",
     "noServicesHint": "Prueba con otro código postal o país de destino.",

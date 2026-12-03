@@ -10,6 +10,7 @@ use Logeecom\Tests\Infrastructure\Common\TestServiceRegister;
 use Packlink\BusinessLogic\Brand\BrandConfigurationService;
 use Packlink\BusinessLogic\Brand\DTO\BrandConfiguration;
 use Packlink\BusinessLogic\Controllers\SimulatedPricesController;
+use Packlink\BusinessLogic\Http\DTO\ParcelInfo;
 use Packlink\BusinessLogic\Http\DTO\User;
 use Packlink\BusinessLogic\ShippingMethod\Interfaces\ShopShippingMethodService;
 use Packlink\BusinessLogic\SimulatedPrices\Interfaces\ShopOriginProvider;
@@ -174,6 +175,33 @@ class SimulatedPricesControllerTest extends BaseTestWithServices
 
         $this->assertNull($this->getController()->getConfiguration()['warehouse']);
         $this->assertNull($this->getController()->getData()['warehouse']);
+    }
+
+    public function testParcelOfAConnectedMerchantIsTheDefaultParcelOfItsAccount()
+    {
+        $this->setMerchantCountry('FR');
+        $this->shopConfig->setDefaultParcel(
+            ParcelInfo::fromArray(array('weight' => 2.5, 'width' => 20, 'height' => 10, 'length' => 30))
+        );
+
+        $expected = array('length' => 30, 'width' => 20, 'height' => 10, 'weight' => 2.5);
+        $this->assertEquals($expected, $this->getController()->getConfiguration()['parcel']);
+        $this->assertEmpty($this->httpClient->getHistory());
+
+        $this->httpClient->setMockResponses(array($this->subscriptionResponse('Free')));
+        $this->assertEquals($expected, $this->getController()->getData()['parcel']);
+    }
+
+    public function testParcelWithoutAccountIsTheSampleParcel()
+    {
+        $this->shopConfig->setDefaultParcel(
+            ParcelInfo::fromArray(array('weight' => 2.5, 'width' => 20, 'height' => 10, 'length' => 30))
+        );
+        $this->shopConfig->setAuthorizationToken('');
+
+        $sample = array('length' => 15, 'width' => 10, 'height' => 3, 'weight' => 0.5);
+        $this->assertEquals($sample, $this->getController()->getConfiguration()['parcel']);
+        $this->assertEquals($sample, $this->getController()->getData()['parcel']);
     }
 
     public function testOtherPlatformIsNotEnabled()

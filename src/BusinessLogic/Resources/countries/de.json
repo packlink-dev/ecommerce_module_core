@@ -667,7 +667,7 @@
     "upgrade": "Upgrade",
     "startShippingFrom": "Versand ab %s",
     "startShippingFromWithPlan": "Versand ab %s mit dem Tarif %s",
-    "parcelNote": "Preise für ein Paket von 15 × 10 × 3 cm bis 0,5 kg",
+    "parcelNote": "Preise für ein Paket von %s × %s × %s cm bis %s kg",
     "disclaimer": "Die Preisangaben dienen nur der Veranschaulichung und zeigen geschätzte Versandkosten innerhalb der Hauptstadt.",
     "noServicesTitle": "Für diese Strecke sind keine Services verfügbar.",
     "noServicesHint": "Versuchen Sie eine andere Postleitzahl oder ein anderes Zielland.",

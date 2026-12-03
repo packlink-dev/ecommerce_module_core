@@ -667,7 +667,7 @@
     "upgrade": "Mettre à niveau",
     "startShippingFrom": "Expédiez à partir de %s",
     "startShippingFromWithPlan": "Expédiez à partir de %s avec le forfait %s",
-    "parcelNote": "Prix pour un colis de 15 × 10 × 3 cm jusqu'à 0,5 kg",
+    "parcelNote": "Prix pour un colis de %s × %s × %s cm jusqu'à %s kg",
     "disclaimer": "Les informations tarifaires sont fournies à titre indicatif uniquement et présentent les frais d'expédition estimés dans la capitale.",
     "noServicesTitle": "Aucun service n'est disponible pour cet itinéraire.",
     "noServicesHint": "Essayez un autre code postal ou pays de destination.",
