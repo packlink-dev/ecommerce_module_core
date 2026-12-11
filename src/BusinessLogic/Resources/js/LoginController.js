@@ -42,7 +42,10 @@ if (!window.Packlink) {
                 connectBtn.addEventListener('click', connect);
             }
 
-            templateService.getComponent('pl-go-to-register', loginPage).addEventListener('click', goToRegister);
+            const goToRegisterBtn = templateService.getComponent('pl-go-to-register', loginPage);
+            if (goToRegisterBtn) {
+                goToRegisterBtn.addEventListener('click', goToRegister);
+            }
 
             // Modules that have not added SimulatedPricesPanel.js to their script list keep the page as before.
             if (Packlink.SimulatedPricesPanel) {

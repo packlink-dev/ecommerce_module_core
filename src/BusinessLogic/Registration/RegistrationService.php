@@ -34,6 +34,9 @@ class RegistrationService extends BaseService implements \Packlink\BusinessLogic
      * @return string
      *
      * @throws UnableToRegisterAccountException
+     *
+     * @deprecated since 4.6.0, registration happens on Packlink PRO (MFA); use RegistrationLinkController
+     * @see \Packlink\BusinessLogic\Controllers\RegistrationLinkController
      */
     public function register(RegistrationRequest $request)
     {

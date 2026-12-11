@@ -8,6 +8,8 @@ if (!window.Packlink) {
      *
      * @param {{getRegistrationData: string, submit: string}} configuration
      * @constructor
+     *
+     * @deprecated since 4.6.0, registration happens on Packlink PRO (MFA); use RegistrationLinkController
      */
     function RegisterController(configuration) {
 
