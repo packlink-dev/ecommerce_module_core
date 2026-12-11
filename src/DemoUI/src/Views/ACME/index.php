@@ -171,7 +171,7 @@ echo $lang ?>">
             const pageConfiguration = {
                 'login': {
                     submit: "<?php getUrl('Login', 'login') ?>",
-                    listOfCountriesUrl: "<?php getUrl('Country', 'get') ?>",
+                    listOfCountriesUrl: "<?php getUrl('Country', 'getRegistrationLinks') ?>",
                     logoPath: "<?php echo UrlService::getResourceUrl('images/flags') ?>"
                 },
                 'register': {
