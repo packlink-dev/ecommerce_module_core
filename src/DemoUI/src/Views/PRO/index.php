@@ -173,7 +173,7 @@ echo $lang ?>">
                 'login': {
                     submit: "<?php getUrl('Login', 'login') ?>",
                     connect: "<?php getUrl('Login', 'getRedirectUrl') ?>",
-                    listOfCountriesUrl: "<?php getUrl('Country', 'get') ?>",
+                    listOfCountriesUrl: "<?php getUrl('Country', 'getRegistrationLinks') ?>",
                     logoPath: "<?php echo UrlService::getResourceUrl('images/flags') ?>"
                 },
                 'register': {

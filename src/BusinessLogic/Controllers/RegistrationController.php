@@ -39,6 +39,9 @@ class RegistrationController
      * @param string $country
      *
      * @return array
+     *
+     * @deprecated since 3.10.0, registration happens on Packlink PRO (MFA); use RegistrationLinkController
+     * @see \Packlink\BusinessLogic\Controllers\RegistrationLinkController
      */
     public function getRegisterData($country)
     {
@@ -75,6 +78,9 @@ class RegistrationController
      * @throws \Packlink\BusinessLogic\DTO\Exceptions\FrontDtoValidationException
      * @throws \Packlink\BusinessLogic\Registration\Exceptions\UnableToRegisterAccountException
      * @throws \Packlink\BusinessLogic\Brand\Exceptions\PlatformCountryNotSupportedByBrandException
+     *
+     * @deprecated since 3.10.0, registration happens on Packlink PRO (MFA); use RegistrationLinkController
+     * @see \Packlink\BusinessLogic\Controllers\RegistrationLinkController
      */
     public function register(array $payload)
     {
