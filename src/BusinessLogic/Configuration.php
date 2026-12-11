@@ -85,6 +85,26 @@ abstract class Configuration extends \Logeecom\Infrastructure\Configuration\Conf
     abstract public function getECommerceVersion();
 
     /**
+     * Returns the onboarding product for the Packlink PRO registration URL.
+     *
+     * @return string
+     */
+    public function getOnboardingProduct()
+    {
+        return 'pro';
+    }
+
+    /**
+     * Returns the onboarding subproduct (sent as `referer`), or null to omit it.
+     *
+     * @return string|null
+     */
+    public function getOnboardingSubproduct()
+    {
+        return null;
+    }
+
+    /**
      * Returns authorization token.
      *
      * @return string|null Authorization token if found; otherwise, NULL.
