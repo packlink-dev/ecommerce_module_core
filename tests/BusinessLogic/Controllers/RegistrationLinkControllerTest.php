@@ -18,6 +18,7 @@ use Packlink\BusinessLogic\Registration\RegistrationLinkService;
 class RegistrationLinkControllerTest extends BaseTestWithServices
 {
     /**
+     * @before
      * @inheritDoc
      */
     protected function before()
