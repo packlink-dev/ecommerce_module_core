@@ -5,10 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [4.6.0](https://github.com/packlink-dev/ecommerce_module_core/compare/v4.5.0...v4.6.0) - 2026-12-11
 ### Added
-- `RegistrationLinkService` builds the Packlink PRO registration URL for a country: ES, IT, FR and DE use their own tenant and locale, every other country uses `pro.packlink.com` with `en-GB`. The `referer` parameter is sent only when an onboarding subproduct is set
+- `RegistrationLinkService` builds the Packlink PRO registration URL for a country: ES, IT, FR and DE use their own domain, every other country uses `pro.packlink.com`. The page locale follows the admin language (`Configuration::getUICountryCode()`): es, it, fr, de and en give `es-ES`, `it-IT`, `fr-FR`, `de-DE` and `en-GB`, and any other language uses the locale of the country's domain (`en-GB` for `pro.packlink.com`). The `referer` parameter is sent only when an onboarding subproduct is set
 - `RegistrationLinkController::getRegistrationLinks()` returns the registration countries, each with its `registrationUrl`. A module exposes it through its own admin endpoint and points the login configuration's `listOfCountriesUrl` at it
 - `Configuration::getOnboardingProduct()` (default `pro`) and `Configuration::getOnboardingSubproduct()` (default none) supply the product and subproduct of the registration URL. A module overrides them in its own configuration service
-- Register modal notice `register.redirectToPacklink`, telling the merchant that the account is created on Packlink PRO. The de, es, fr and it translations hold the English text as a placeholder
+- Register modal notice `register.redirectToPacklink`, telling the merchant that the account is created on Packlink PRO, in English, Spanish, German, French and Italian
 ### Changed
 - Packlink requires multi-factor authentication, so an account can only be created on the Packlink domain. The register modal opens the country's `registrationUrl` in a new tab when the country has one, and keeps the embedded registration form when it does not
 - The OAuth login page (`login-oauth.html`) no longer shows the "Register me" link, and `LoginController.js` no longer fails when the register button is absent
