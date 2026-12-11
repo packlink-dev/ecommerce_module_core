@@ -44,7 +44,7 @@ class RegistrationLinkController
     }
 
     /**
-     * Returns the registration countries, each with its Packlink PRO registration URL.
+     * Returns the registration countries, each with its Packlink PRO registration URL in the admin's language.
      *
      * @return array Each item: array('code' => string, 'name' => string, ..., 'registrationUrl' => string).
      */
@@ -52,6 +52,7 @@ class RegistrationLinkController
     {
         $product = $this->configuration->getOnboardingProduct();
         $subproduct = $this->configuration->getOnboardingSubproduct();
+        $language = Configuration::getUICountryCode();
         $links = array();
 
         foreach ($this->countryService->getSupportedCountries(false) as $country) {
@@ -59,7 +60,8 @@ class RegistrationLinkController
             $link['registrationUrl'] = $this->registrationLinkService->getRegistrationUrl(
                 $country->code,
                 $product,
-                $subproduct
+                $subproduct,
+                $language
             );
             $links[] = $link;
         }

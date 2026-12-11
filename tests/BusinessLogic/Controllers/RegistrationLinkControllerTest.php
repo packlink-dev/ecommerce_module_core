@@ -74,7 +74,7 @@ class RegistrationLinkControllerTest extends BaseTestWithServices
         $links = $controller->getRegistrationLinks();
 
         $this->assertEquals(
-            'https://pro.packlink.es/authentication/es-ES/pro/register',
+            'https://pro.packlink.es/authentication/en-GB/pro/register',
             $this->findLink($links, 'ES')['registrationUrl']
         );
         foreach ($links as $link) {
@@ -91,7 +91,33 @@ class RegistrationLinkControllerTest extends BaseTestWithServices
         $links = $controller->getRegistrationLinks();
 
         $this->assertEquals(
-            'https://pro.packlink.es/authentication/es-ES/prestashop/register?referer=prestashop-module',
+            'https://pro.packlink.es/authentication/en-GB/prestashop/register?referer=prestashop-module',
+            $this->findLink($links, 'ES')['registrationUrl']
+        );
+    }
+
+    public function testRegistrationLinkUsesAdminLanguageLocale()
+    {
+        Configuration::setUICountryCode('de');
+
+        $controller = new RegistrationLinkController();
+        $links = $controller->getRegistrationLinks();
+
+        $this->assertEquals(
+            'https://pro.packlink.es/authentication/de-DE/pro/register',
+            $this->findLink($links, 'ES')['registrationUrl']
+        );
+    }
+
+    public function testRegistrationLinkKeepsCountryLocaleForUnsupportedAdminLanguage()
+    {
+        Configuration::setUICountryCode('pt');
+
+        $controller = new RegistrationLinkController();
+        $links = $controller->getRegistrationLinks();
+
+        $this->assertEquals(
+            'https://pro.packlink.es/authentication/es-ES/pro/register',
             $this->findLink($links, 'ES')['registrationUrl']
         );
     }

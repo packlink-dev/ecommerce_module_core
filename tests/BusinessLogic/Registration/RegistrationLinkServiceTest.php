@@ -38,6 +38,69 @@ class RegistrationLinkServiceTest extends BaseTestWithServices
     }
 
     /**
+     * @param string $countryCode
+     * @param string|null $language
+     * @param string $expectedUrl
+     *
+     * @dataProvider languageLocaleProvider
+     */
+    public function testGetRegistrationUrlUsesAdminLanguageLocale($countryCode, $language, $expectedUrl)
+    {
+        $service = RegistrationLinkService::getInstance();
+
+        $this->assertEquals($expectedUrl, $service->getRegistrationUrl($countryCode, 'prestashop', null, $language));
+    }
+
+    /**
+     * @return array
+     */
+    public static function languageLocaleProvider()
+    {
+        return array(
+            'German admin registering in Spain' => array(
+                'ES',
+                'de',
+                'https://pro.packlink.es/authentication/de-DE/prestashop/register',
+            ),
+            'French admin outside the four markets' => array(
+                'NL',
+                'fr',
+                'https://pro.packlink.com/authentication/fr-FR/prestashop/register',
+            ),
+            'English admin registering in Italy' => array(
+                'IT',
+                'en',
+                'https://pro.packlink.it/authentication/en-GB/prestashop/register',
+            ),
+            'region-qualified language' => array(
+                'FR',
+                'es_ES',
+                'https://pro.packlink.fr/authentication/es-ES/prestashop/register',
+            ),
+            'uppercase language' => array(
+                'DE',
+                'IT',
+                'https://pro.packlink.de/authentication/it-IT/prestashop/register',
+            ),
+            'unsupported language keeps the country locale' => array(
+                'IT',
+                'pt',
+                'https://pro.packlink.it/authentication/it-IT/prestashop/register',
+            ),
+            'empty language keeps the country locale' => array(
+                'DE',
+                '',
+                'https://pro.packlink.de/authentication/de-DE/prestashop/register',
+            ),
+            'no language keeps the worldwide locale' => array(
+                'NL',
+                null,
+                'https://pro.packlink.com/authentication/en-GB/prestashop/register',
+            ),
+        );
+    }
+
+    /**
      * @return array
      */
     public static function registrationUrlProvider()
