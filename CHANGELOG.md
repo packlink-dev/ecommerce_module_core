@@ -3,6 +3,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [4.6.0](https://github.com/packlink-dev/ecommerce_module_core/compare/v4.5.0...v4.6.0) - 2026-12-11
+### Added
+- `RegistrationLinkService` builds the Packlink PRO registration URL for a country: ES, IT, FR and DE use their own tenant and locale, every other country uses `pro.packlink.com` with `en-GB`. The `referer` parameter is sent only when an onboarding subproduct is set
+- `RegistrationLinkController::getRegistrationLinks()` returns the registration countries, each with its `registrationUrl`. A module exposes it through its own admin endpoint and points the login configuration's `listOfCountriesUrl` at it
+- `Configuration::getOnboardingProduct()` (default `pro`) and `Configuration::getOnboardingSubproduct()` (default none) supply the product and subproduct of the registration URL. A module overrides them in its own configuration service
+- Register modal notice `register.redirectToPacklink`, telling the merchant that the account is created on Packlink PRO. The de, es, fr and it translations hold the English text as a placeholder
+### Changed
+- Packlink requires multi-factor authentication, so an account can only be created on the Packlink domain. The register modal opens the country's `registrationUrl` in a new tab when the country has one, and keeps the embedded registration form when it does not
+- The OAuth login page (`login-oauth.html`) no longer shows the "Register me" link, and `LoginController.js` no longer fails when the register button is absent
+### Deprecated
+- `RegistrationController::register()`, `RegistrationController::getRegisterData()`, `RegistrationService::register()`, `RegisterController.js` and `register.html`, replaced by `RegistrationLinkController`. Removal is planned for 5.0.0
+- Translation keys used only by the embedded registration form: `register.logIn`, `register.email`, `register.password`, `register.haveAccount`, `register.registerAccount`, `register.integrationRegistrationFailed`, `register.getToKnowYou`, `register.monthlyShipmentVolume`, `register.phone`, `register.submit`, `register.invalidDeliveryVolume`, `register.passwordRestriction`. Removal is planned for 5.0.0
+
 ## [4.5.0](https://github.com/packlink-dev/ecommerce_module_core/compare/v4.4.4...v4.5.0) - 2026-11-23
 ### Added
 - Simulated prices on the Packlink PRO platform: `SimulatedPricesService` and `SimulatedPricesController` quote a fixed 15 x 10 x 3 cm, 0.5 kg parcel on every Packlink PRO plan. A merchant with an account gets the account's own prices from `/v1/services` with `price_simulation=all`, with the current plan marked and higher plans offered as an upgrade; PREMIUM merchants get no panel. A merchant without an account gets the unregistered-user pricing of the selected market (ES, FR, DE, IT, GB) without credentials

@@ -317,6 +317,7 @@
     "submit": "Register",
     "chooseYourCountry": "Choose your country",
     "searchCountry": "Search country",
+    "redirectToPacklink": "You will be redirected to Packlink PRO to create your account.",
     "invalidDeliveryVolume": "Field is not a valid delivery volume.",
     "passwordRestriction": "Your password must be at least %s characters long and include at least one lowercase letter, one uppercase letter, one number, and one symbol"
   },

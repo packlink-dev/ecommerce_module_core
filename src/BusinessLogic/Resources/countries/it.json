@@ -316,6 +316,7 @@
     "submit": "Registrati",
     "chooseYourCountry": "Scegli il paese",
     "searchCountry": "Cerca paese",
+    "redirectToPacklink": "You will be redirected to Packlink PRO to create your account.",
     "invalidDeliveryVolume": "Il campo non contiene un volume di consegna valido."
   },
   "onboardingWelcome": {

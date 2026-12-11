@@ -3,6 +3,7 @@
 namespace Packlink\DemoUI\Controllers;
 
 use Logeecom\Infrastructure\ServiceRegister;
+use Packlink\BusinessLogic\Controllers\RegistrationLinkController;
 use Packlink\BusinessLogic\Country\CountryService;
 
 class CountryController extends BaseHttpController
@@ -13,15 +14,13 @@ class CountryController extends BaseHttpController
     protected $requiresAuthentication = false;
 
     /**
-     * Returns list of Packlink supported countries.
+     * Returns the registration countries, each with its Packlink PRO registration URL.
      */
-    public function get()
+    public function getRegistrationLinks()
     {
-        /** @var CountryService $countryService */
-        $countryService = ServiceRegister::getService(CountryService::CLASS_NAME);
-        $supportedCountries = $countryService->getSupportedCountries(false);
+        $controller = new RegistrationLinkController();
 
-        $this->outputDtoEntities($supportedCountries);
+        $this->output($controller->getRegistrationLinks());
     }
 
     /**
