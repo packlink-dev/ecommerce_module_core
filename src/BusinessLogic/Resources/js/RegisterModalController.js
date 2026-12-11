@@ -10,7 +10,8 @@ if (!window.Packlink) {
      * @typedef {{
      *  name: string,
      *  code: string,
-     *  postal_code: string
+     *  postal_code: string,
+     *  registrationUrl?: string
      * }} Country
      */
 
@@ -71,6 +72,14 @@ if (!window.Packlink) {
          */
         const handleCountrySelected = (country) => {
             modal.close();
+
+            if (country.registrationUrl) {
+                window.open(country.registrationUrl, '_blank', 'noopener');
+
+                return;
+            }
+
+            // Deprecated embedded registration, kept for integrations not yet migrated.
             Packlink.state.goToState('register', {country: country.code});
         };
 

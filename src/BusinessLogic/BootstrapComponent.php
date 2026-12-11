@@ -38,6 +38,7 @@ use Packlink\BusinessLogic\OAuth\Services\OAuthStateService;
 use Packlink\BusinessLogic\Order\OrderService;
 use Packlink\BusinessLogic\OrderShipmentDetails\OrderShipmentDetailsService;
 use Packlink\BusinessLogic\Registration\RegistrationLegalPolicy;
+use Packlink\BusinessLogic\Registration\RegistrationLinkService;
 use Packlink\BusinessLogic\Registration\RegistrationRequest;
 use Packlink\BusinessLogic\Registration\RegistrationService;
 use Packlink\BusinessLogic\Scheduler\ScheduleTickHandler;
@@ -212,6 +213,13 @@ class BootstrapComponent extends \Logeecom\Infrastructure\BootstrapComponent
             RegistrationService::CLASS_NAME,
             function () {
                 return RegistrationService::getInstance();
+            }
+        );
+
+        ServiceRegister::registerService(
+            RegistrationLinkService::CLASS_NAME,
+            function () {
+                return RegistrationLinkService::getInstance();
             }
         );
 

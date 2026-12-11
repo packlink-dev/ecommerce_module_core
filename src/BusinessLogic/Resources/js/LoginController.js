@@ -42,7 +42,10 @@ if (!window.Packlink) {
                 connectBtn.addEventListener('click', connect);
             }
 
-            templateService.getComponent('pl-go-to-register', loginPage).addEventListener('click', goToRegister);
+            const goToRegisterBtn = templateService.getComponent('pl-go-to-register', loginPage);
+            if (goToRegisterBtn) {
+                goToRegisterBtn.addEventListener('click', goToRegister);
+            }
 
             Packlink.utilityService.hideSpinner();
         };

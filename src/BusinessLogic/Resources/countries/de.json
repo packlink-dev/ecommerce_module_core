@@ -315,6 +315,7 @@
     "submit": "Registrieren",
     "chooseYourCountry": "Wählen Sie Ihr Land aus",
     "searchCountry": "Land suchen",
+    "redirectToPacklink": "You will be redirected to Packlink PRO to create your account.",
     "invalidDeliveryVolume": "Das Feld enthält keinen gültigen Lieferumfang."
   },
   "onboardingWelcome": {
